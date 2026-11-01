@@ -136,17 +136,17 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           crossOrigin="anonymous"
           suppressHydrationWarning
         />
+        {/* Google Analytics 4 Official Script placed directly in head for crawler verification */}
         {gaId && (
           <>
-            <Script
-              id="google-gtag-sdk"
+            <script
               async
               src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-              strategy="afterInteractive"
+              suppressHydrationWarning
             />
-            <Script
+            <script
               id="google-gtag-config"
-              strategy="afterInteractive"
+              suppressHydrationWarning
               dangerouslySetInnerHTML={{
                 __html: `
                   window.dataLayer = window.dataLayer || [];
