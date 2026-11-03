@@ -2,12 +2,14 @@ import { MetadataRoute } from "next";
 import { featuredExams } from "../lib/catalog";
 import { mockTests } from "../lib/syllabus";
 import { getPublishedBlogs } from "../lib/blog-store";
+import { getPublishedJobUpdates } from "../lib/job-updates-store";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://sarkaripractice.com";
 
   const staticPages = [
     "",
+    "/jobs",
     "/exams",
     "/pyq",
     "/blog",
@@ -23,8 +25,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
-    changeFrequency: (route === "" || route === "/exams" || route === "/pyq" || route === "/blog" ? "daily" : "weekly") as "daily" | "weekly",
-    priority: route === "" ? 1.0 : route === "/exams" || route === "/pyq" || route === "/blog" ? 0.9 : 0.8,
+    changeFrequency: (route === "" || route === "/jobs" || route === "/exams" || route === "/pyq" || route === "/blog" ? "daily" : "weekly") as "daily" | "weekly",
+    priority: route === "" || route === "/jobs" ? 1.0 : route === "/exams" || route === "/pyq" || route === "/blog" ? 0.9 : 0.8,
   }));
 
   const examPages = featuredExams.map((exam) => ({
@@ -52,5 +54,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
   } catch {}
 
-  return [...staticPages, ...examPages, ...testPages, ...blogPages];
+  let jobPages: MetadataRoute.Sitemap = [];
+  try {
+    const jobs = await getPublishedJobUpdates();
+    jobPages = jobs.map((j) => ({
+      url: `${baseUrl}/jobs/${j.slug}`,
+      lastModified: new Date(j.updatedAt || j.createdAt),
+      changeFrequency: "daily" as const,
+      priority: 0.95,
+    }));
+  } catch {}
+
+  return [...staticPages, ...examPages, ...testPages, ...blogPages, ...jobPages];
 }

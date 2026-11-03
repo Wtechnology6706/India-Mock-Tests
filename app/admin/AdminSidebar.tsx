@@ -23,6 +23,7 @@ export type AdminTab =
   | "notifications"
   | "audit"
   | "blog"
+  | "jobs"
   | "site-config"
   | "settings";
 
@@ -298,6 +299,16 @@ export default function AdminSidebar({
               <span className="nav-icon">📰</span>
               <span className="nav-label">Blog &amp; Articles</span>
               <span className="nav-tag-batch" style={{ background: "#2563eb" }}>SEO</span>
+            </button>
+
+            <button
+              type="button"
+              className={`nav-link-btn ${activeTab === "jobs" ? "active" : ""}`}
+              onClick={() => handleTabClick("jobs")}
+            >
+              <span className="nav-icon">📢</span>
+              <span className="nav-label">Latest Exam Updates</span>
+              <span className="nav-tag-batch" style={{ background: "#ea580c" }}>NEW</span>
             </button>
 
             <button

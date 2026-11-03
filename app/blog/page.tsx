@@ -6,10 +6,14 @@ import Footer from "../components/Footer";
 import "./blog.css";
 
 export const metadata: Metadata = {
-  title: "Official Exam Preparation Blog & Guides | Sarkari Practice",
+  title: "Teacher Exam Preparation Tips, Syllabus & Study Plans [2026] | Sarkari Practice Blog",
   description:
-    "Free expert articles, syllabus breakdowns, 5-option testing techniques, and 90-day preparation strategies for BPSC TRE 4.0, Bihar STET, and CTET written by top educators.",
+    "Free expert study plans, subject-wise preparation tips, eligibility norms, other-state qualifying marks, and 5-option OMR strategies for Bihar Upper Primary, STET, BPSC TRE 4.0 & CTET.",
   keywords: [
+    "bihar upper primary teacher preparation tips",
+    "bpsc assistant teacher preparation tips",
+    "stet qualifying marks for other state",
+    "bihar tet mock test",
     "BPSC TRE 4.0 Preparation Strategy",
     "Bihar STET 2026 Eligibility",
     "Score 120 in CTET",
@@ -17,10 +21,13 @@ export const metadata: Metadata = {
     "Teacher Recruitment Guides India",
     "NCERT SCERT Books for BPSC",
   ],
+  alternates: {
+    canonical: "https://sarkaripractice.com/blog",
+  },
   openGraph: {
-    title: "Official Exam Preparation Blog & Guides | Sarkari Practice",
+    title: "Teacher Exam Preparation Tips, Syllabus & Study Plans [2026] | Sarkari Practice Blog",
     description:
-      "Free expert articles, syllabus breakdowns, 5-option testing techniques, and 90-day preparation strategies for BPSC TRE 4.0, Bihar STET, and CTET.",
+      "Free expert study plans, subject-wise preparation tips, eligibility norms, other-state qualifying marks, and 5-option OMR strategies for Bihar Upper Primary, STET, BPSC TRE 4.0 & CTET.",
     url: "https://sarkaripractice.com/blog",
     siteName: "Sarkari Practice",
     type: "website",

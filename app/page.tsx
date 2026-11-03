@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
@@ -8,7 +9,36 @@ import MegaMenu from "./components/MegaMenu";
 import HeroSearch from "./components/HeroSearch";
 import TestimonialsSection from "./components/TestimonialsSection";
 import ConditionalCTA from "./components/ConditionalCTA";
+import LatestJobsBanner from "./components/LatestJobsBanner";
 import Footer from "./components/Footer";
+
+export const metadata: Metadata = {
+  title: "Sarkari Practice: Free Online CBT Mock Test Series for BPSC TRE 4.0, Bihar STET & CTET [2026]",
+  description:
+    "Attempt official syllabus-aligned CBT mock tests, previous year question papers (PYQ), and real-time AIR rank analytics for BPSC TRE 4.0, Bihar STET, BTET & CTET with bilingual explanations.",
+  keywords: [
+    "bihar tet mock test",
+    "bihar upper primary teacher preparation tips",
+    "bpsc assistant teacher preparation tips",
+    "stet qualifying marks for other state",
+    "BPSC TRE 4.0 Mock Test",
+    "Bihar STET 2026 Mock Test",
+    "CTET July 2026 Test Series",
+    "Free Mock Test Series India",
+    "Previous Year Question Papers",
+  ],
+  alternates: {
+    canonical: "https://sarkaripractice.com",
+  },
+  openGraph: {
+    title: "Sarkari Practice: Free Online CBT Mock Test Series for BPSC TRE 4.0, Bihar STET & CTET [2026]",
+    description:
+      "Attempt official syllabus-aligned CBT mock tests, previous year question papers (PYQ), and real-time AIR rank analytics for BPSC TRE 4.0, Bihar STET, BTET & CTET.",
+    url: "https://sarkaripractice.com",
+    siteName: "Sarkari Practice",
+    type: "website",
+  },
+};
 
 const categories = [
   ["Teaching Exams", "BPSC TRE 4.0 · STET · CTET · Super TET", "🎓", "peach", "teaching"],
@@ -175,6 +205,9 @@ export default async function Home() {
           <span className="trust-pill">🇮🇳 15,000+ Aspirants</span>
         </div>
       </section>
+
+      {/* Full-Width Latest Exam Updates & Jobs Banner */}
+      <LatestJobsBanner />
 
       {/* Featured Exams Section */}
       <section className="section" id="exams">

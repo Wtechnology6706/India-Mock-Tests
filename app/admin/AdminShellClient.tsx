@@ -22,6 +22,7 @@ import AdminSettings from "./AdminSettings";
 import AnalyticsManager from "./AnalyticsManager";
 import ExamGroupManager from "./ExamGroupManager";
 import BlogManager from "./BlogManager";
+import JobUpdatesManager from "./JobUpdatesManager";
 
 import type { AdminQuestion, RuleProfile, AdminTest, Plan, Notification } from "../../lib/phase1";
 import type { MockTest, SubjectDemandRequest } from "../../lib/admin-content";
@@ -76,6 +77,8 @@ const VALID_TABS: Record<string, AdminTab> = {
   blog: "blog",
   blogs: "blog",
   articles: "blog",
+  jobs: "jobs",
+  "job-updates": "jobs",
   "site-config": "site-config",
   audit: "audit",
   settings: "settings",
@@ -182,6 +185,8 @@ export default function AdminShellClient({
         return "Security / Audit Trail & Compliance";
       case "blog":
         return "Content / Blog Articles & SEO Engine";
+      case "jobs":
+        return "Govt Notifications / Latest Exam Updates";
       case "site-config":
         return "Platform / Website Branding & Menu Studio";
       case "settings":
@@ -492,6 +497,13 @@ export default function AdminShellClient({
           {activeTab === "blog" && (
             <div className="admin-module-view">
               <BlogManager />
+            </div>
+          )}
+
+          {/* 5E. GOVT JOB & EXAM NOTIFICATIONS */}
+          {activeTab === "jobs" && (
+            <div className="admin-module-view">
+              <JobUpdatesManager />
             </div>
           )}
 

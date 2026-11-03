@@ -61,7 +61,7 @@ export const initialBlogSeeds: BlogPost[] = [
     subtitle: "A pragmatic, classroom-tested blueprint for Bihar Teacher Recruitment 4.0 covering the 5-option puzzle, NCERT/SCERT mapping, and a daily 6-hour timetable.",
     excerpt: "Master BPSC TRE 4.0 with our authentic 90-day preparation strategy. Learn how to tackle the 5-option format, syllabus breakdown for Classes 1-5 & 9-10, and key books.",
     category: "Preparation Strategy",
-    tags: ["BPSC TRE 4.0", "Teacher Recruitment", "Bihar Teacher Exam", "Preparation Strategy", "NCERT SCERT", "Sarkari Exam"],
+    tags: ["BPSC TRE 4.0", "Teacher Recruitment", "Bihar Teacher Exam", "Preparation Strategy", "NCERT SCERT", "Sarkari Exam", "Bihar Upper Primary Teacher"],
     focusKeyword: "BPSC TRE 4.0 Preparation Strategy",
     featuredImage: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&auto=format&fit=crop&q=80",
     videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
@@ -120,7 +120,20 @@ export const initialBlogSeeds: BlogPost[] = [
   </table>
 </div>
 
-<h2>Taming the 5-Option Format: Option (D) & Option (E) Strategy</h2>
+<h2>Bihar Upper Primary Teacher (Class 6 to 8) Preparation Tips & Strategy</h2>
+<p>The Middle School (Upper Primary: Classes 6–8) cadre features the steepest competition in BPSC teacher recruitment because both B.Ed and D.El.Ed degree holders possessing CTET Paper 2 or BTET Paper 2 are eligible. Here are three vital preparation tips for upper primary aspirants:</p>
+
+<h3>1. Subject Paper Specialization (80 Marks)</h3>
+<ul>
+  <li><strong>Mathematics & Science Stream:</strong> Prioritize NCERT Class 6 to 10 arithmetic, algebra, and geometry. In Science, questions from Human Organ Systems, Chemical Reactions, and Force/Motion represent nearly 60% of test questions.</li>
+  <li><strong>Social Science Stream (The 50% Rule):</strong> You must select two subjects out of History, Geography, Political Science, and Economics. Crucially, <strong>either History or Geography is mandatory</strong> as your primary domain.</li>
+  <li><strong>Languages:</strong> High scoring opportunity in Hindi, English, Urdu, or Sanskrit grammar and comprehension.</li>
+</ul>
+
+<h3>2. The 40-Mark General Studies Multiplier</h3>
+<p>While most candidates score in a narrow 50-60 mark band in their subject domain, those who score 28+ out of 40 in General Studies gain an unbeatable rank advantage. Dedicate 90 minutes daily to Bihar history (1857 to 1947), regional geography, and arithmetic mental ability.</p>
+
+<h2>BPSC Assistant Teacher Preparation Tips: Decoding the 5-Option OMR Format</h2>
 <p>Most candidates lose between 12 to 18 marks strictly because of how BPSC formats its answer keys. Unlike standard 4-option examinations, BPSC introduces:</p>
 <ul>
   <li><strong>Option (A), (B), (C):</strong> Standard answer choices.</li>
@@ -166,17 +179,17 @@ export const initialBlogSeeds: BlogPost[] = [
   {
     id: "blog-2",
     slug: "bihar-stet-2026-eligibility-exam-pattern-qualifying-marks",
-    title: "Bihar STET 2026: Eligibility Criteria, Paper 1 & Paper 2 Exam Pattern, and Qualifying Marks Explained",
+    title: "Bihar STET 2026: Eligibility Criteria, Exam Pattern, and Qualifying Marks (Other State Rules Included)",
     subtitle: "The definitive guide to BSEB STET Paper 1 (Secondary) and Paper 2 (Higher Secondary) educational requirements, subject combinations, cutoffs, and CBT scoring.",
-    excerpt: "Complete guide on Bihar STET 2026 eligibility criteria, subject combinations for secondary & higher secondary, category-wise qualifying marks, and CBT normalization.",
+    excerpt: "Complete guide on Bihar STET 2026: Paper 1 & 2 eligibility, other state qualifying marks (male vs female 75 vs 60 marks), subject combinations, cutoffs & CBT normalization.",
     category: "Eligibility & Syllabus",
-    tags: ["Bihar STET 2026", "BSEB STET", "Eligibility Criteria", "Exam Pattern", "Qualifying Marks", "Class 9-10", "Class 11-12"],
-    focusKeyword: "Bihar STET 2026 Eligibility",
+    tags: ["Bihar STET 2026", "STET Qualifying Marks for Other State", "Bihar STET Other State Eligibility", "BSEB STET Cutoff", "Bihar Teacher Exam", "BPSC TRE 4.0", "BTET 2026"],
+    focusKeyword: "stet qualifying marks for other state",
     featuredImage: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1200&auto=format&fit=crop&q=80",
     authorName: "Dr. Shailendra Verma",
     authorRole: "Former BPSC Examiner & Education Columnist",
     authorAvatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
-    readingTime: 7,
+    readingTime: 8,
     views: 3890,
     isFeatured: false,
     status: "Published",
@@ -254,46 +267,69 @@ export const initialBlogSeeds: BlogPost[] = [
   <li><strong>Negative Marking:</strong> There is <strong>NO negative marking</strong> in Bihar STET.</li>
 </ul>
 
-<h2>Category-Wise Passing Marks & Normalization</h2>
-<p>Because STET is conducted across multiple shifts and days, BSEB applies the <strong>Z-score Normalization Method</strong>. The qualifying percentages are fixed by the government:</p>
+<h2>Bihar STET & CTET Qualifying Marks for Other State Candidates (Male & Female)</h2>
+<p>One of the most searched queries by teaching aspirants from Uttar Pradesh, Jharkhand, MP, and Rajasthan is what passing percentage they must achieve in Bihar STET and CTET.</p>
+
+<div class="blog-callout-box tip">
+  <strong>📌 Rule for Non-Bihar Residents:</strong> As per statutory guidelines, <strong>all candidates residing outside Bihar compete under the Unreserved (General) category</strong>, regardless of whether they hold OBC, SC, ST, or EWS status in their home states.
+</div>
 
 <div class="blog-table-wrapper">
   <table class="blog-styled-table">
     <thead>
       <tr>
-        <th>Category</th>
-        <th>Qualifying Percentage</th>
-        <th>Raw Passing Marks (out of 150)</th>
+        <th>Candidate Category</th>
+        <th>Domicile Status</th>
+        <th>Passing % Required</th>
+        <th>Passing Marks (Out of 150)</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>General (Unreserved Male)</strong></td>
+        <td><strong>Other State Male (General / OBC / SC / ST)</strong></td>
+        <td>Non-Bihar</td>
+        <td>50.0%</td>
+        <td><strong>75.0 Marks (Strict UR Norm)</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Other State Female (General / OBC / SC / ST)</strong></td>
+        <td>Non-Bihar</td>
+        <td>50.0% in STET</td>
+        <td><strong>75.0 Marks (90 Marks in CTET Paper 2)</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Bihar Domicile General (Male)</strong></td>
+        <td>Bihar Resident</td>
         <td>50.0%</td>
         <td>75.0 Marks</td>
       </tr>
       <tr>
-        <td><strong>Backward Class (BC)</strong></td>
-        <td>45.5%</td>
-        <td>68.25 Marks</td>
+        <td><strong>Bihar Domicile BC / EBC (Male)</strong></td>
+        <td>Bihar Resident</td>
+        <td>45.5% / 42.5%</td>
+        <td>68.25 / 63.75 Marks</td>
       </tr>
       <tr>
-        <td><strong>Extremely Backward Class (EBC)</strong></td>
-        <td>42.5%</td>
-        <td>63.75 Marks</td>
-      </tr>
-      <tr>
-        <td><strong>SC / ST / Divyang (PwD)</strong></td>
+        <td><strong>Bihar Domicile Female (All Categories)</strong></td>
+        <td>Bihar Resident</td>
         <td>40.0%</td>
-        <td>60.0 Marks</td>
+        <td><strong>60.0 Marks (State Concession)</strong></td>
       </tr>
       <tr>
-        <td><strong>Women (All Categories including General)</strong></td>
+        <td><strong>Bihar Domicile SC / ST / Divyang</strong></td>
+        <td>Bihar Resident</td>
         <td>40.0%</td>
         <td>60.0 Marks</td>
       </tr>
     </tbody>
   </table>
+</div>
+
+<h3>Do Other State Female Candidates Get the 40% (60 Marks) Relaxation?</h3>
+<p><strong>No.</strong> The 40% (60 marks) qualifying benchmark is a state domicile affirmative concession reserved strictly for female candidates residing in Bihar. Female candidates from other states are categorized as General (Unreserved) and must secure at least <strong>50% (75 marks out of 150)</strong> in Bihar STET.</p>
+
+<div class="blog-callout-box warning">
+  <strong>⚠️ CTET Score Requirement for Upper Primary (Class 6-8):</strong> For Middle School teacher recruitment under BPSC TRE, other-state candidates must possess at least <strong>90 marks (60%) in CTET Paper 2</strong>. The Bihar government's 82-mark concession for BC/EBC/Women applies solely to Bihar domicile holders.
 </div>
 
 <h2>Preparation Strategy: Scoring 105+ for Safety</h2>
@@ -325,93 +361,48 @@ export const initialBlogSeeds: BlogPost[] = [
     publishedAt: "2026-10-20T14:00:00Z",
     createdAt: "2026-10-20T14:00:00Z",
     content: `
-<h2>The Secret That 90% of CTET Aspirants Overlook</h2>
-<p>Ask an average aspirant preparing for the Central Teacher Eligibility Test (CTET) about their strategy, and they will tell you they are memorizing Math formulas or mugging up EVS facts about animals and birds. While content knowledge is necessary, they miss the single biggest structural fact of CTET:</p>
+<h2>Why 120+ is the New Cutoff Reality for CTET Aspirants</h2>
+<p>While the official qualifying mark for CTET is 60% (90/150 for General) and 55% (82/150 for OBC/SC/ST), merely qualifying is no longer sufficient. In key state recruitments like <strong>BPSC TRE 4.0</strong>, <strong>DSSSB</strong>, and <strong>KVS</strong>, weightage and merit tie-breaking often prioritize your eligibility score. Furthermore, other-state candidates seeking appointment in Bihar Middle School (Classes 6–8) require a clean 90+ marks to remain eligible.</p>
 
-<div class="blog-callout-box tip">
-  <strong>💡 The 90-Mark Pedagogy Rule:</strong> Out of 150 total marks in CTET, exactly <strong>90 marks belong to Child Development and Subject Pedagogy</strong>.
-  <ul>
-    <li>Child Development & Pedagogy (CDP): 30 Marks</li>
-    <li>Hindi Pedagogy: 15 Marks</li>
-    <li>English / Sanskrit Pedagogy: 15 Marks</li>
-    <li>Maths Pedagogy: 15 Marks</li>
-    <li>EVS / Social Science / Science Pedagogy: 15 Marks</li>
-  </ul>
-</div>
-
-<p>When you master the pedagogical mindset mandated by the National Curriculum Framework (NCF 2005) and NEP 2020, you do not just prepare for 30 marks—you automatically solve 60% of the entire question paper!</p>
-
-<h2>The Holy Trinity of CDP: Piaget, Vygotsky, and Kohlberg</h2>
-<p>Every single CTET exam paper contains between 6 to 9 direct questions based on three developmental theorists. Here is how CBSE frames questions around them:</p>
-
-<h3>1. Jean Piaget (Constructivism & Stages of Cognitive Development)</h3>
-<ul>
-  <li><strong>Sensorimotor (0–2 yrs):</strong> Object permanence, sensory exploration.</li>
-  <li><strong>Pre-operational (2–7 yrs):</strong> Egocentrism, animism, lack of conservation, centration.</li>
-  <li><strong>Concrete Operational (7–11 yrs):</strong> Conservation achieved, reversibility, classification, seriation.</li>
-  <li><strong>Formal Operational (11+ yrs):</strong> Abstract reasoning, hypothetical-deductive logic.</li>
-  <li><em>CBSE Trick:</em> Watch out for terms like <strong>Assimilation</strong> (adding new knowledge without altering schema), <strong>Accommodation</strong> (modifying existing schema due to conflict), and <strong>Equilibration</strong>.</li>
-</ul>
-
-<h3>2. Lev Vygotsky (Socio-Cultural Perspective)</h3>
-<p>Vygotsky believed learning is inherently social and precedes cognitive development:</p>
-<ul>
-  <li><strong>ZPD (Zone of Proximal Development):</strong> The difference between what a child can do independently and what they can achieve with guidance.</li>
-  <li><strong>Scaffolding (पाड़/ढांचा):</strong> Temporary support provided by an adult or More Knowledgeable Other (MKO). Examples in questions include hints, prompts, or breaking complex tasks into manageable steps.</li>
-  <li><strong>Private Speech:</strong> When children talk to themselves while performing a task, Vygotsky views this as self-regulation (not egocentrism).</li>
-</ul>
-
-<h3>3. Lawrence Kohlberg (Moral Development Stages)</h3>
-<ul>
-  <li><strong>Pre-conventional:</strong> Punishment & Obedience, Instrumental Relativist (Tit-for-Tat).</li>
-  <li><strong>Conventional:</strong> 'Good Boy/Nice Girl' orientation, Law and Order orientation.</li>
-  <li><strong>Post-conventional:</strong> Social Contract and Universal Ethical Principles (Heinz Dilemma).</li>
-  <li><em>Critical point:</em> Remember Carol Gilligan's feminist critique arguing that Kohlberg's theory was male-centric and undervalued feminine ethics of care.</li>
-</ul>
-
-<h2>The Positive & Negative Tag Words Elimination Technique</h2>
-<p>When you are stuck between two close options in Pedagogy, the <em>Tag Words Method</em> will guide you to the 100% correct answer in less than 5 seconds.</p>
+<h2>The 30/30 CDP Master Engine: Piaget, Vygotsky & Kohlberg Decoded</h2>
+<p>Child Development and Pedagogy is the common anchor across Paper 1 and Paper 2. More importantly, pedagogical principles account for 15 marks within each subject section (Maths, EVS, Science, Social Science, Hindi, English). If you master CDP, you automatically unlock 90 marks across the entire paper.</p>
 
 <div class="blog-table-wrapper">
   <table class="blog-styled-table">
     <thead>
       <tr>
-        <th>❌ Negative Tag Words (Instant Disqualifiers)</th>
-        <th>✅ Positive Tag Words (Marks the Correct Option)</th>
+        <th>Theorist / Concept</th>
+        <th>High-Yield CTET Question Archetypes</th>
+        <th>Trap Identification & Safe Pick</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td>Rote memorization (रटना / कंठस्थ करना)</td>
-        <td>Active participation & Child-centered (बाल-केंद्रित)</td>
+        <td><strong>Jean Piaget (Cognitive Development)</strong></td>
+        <td>Conservation (Glasses of water experiment), Egocentrism, Reversibility, Object Permanence.</td>
+        <td>Traps usually confuse <em>Pre-operational (2-7 yrs)</em> with <em>Concrete Operational (7-11 yrs)</em>. Watch for words like 'mental manipulation'.</td>
       </tr>
       <tr>
-        <td>Punishment, reprimand, or fear</td>
-        <td>Encouraging curiosity, questions & exploration</td>
+        <td><strong>Lev Vygotsky (Socio-Cultural Theory)</strong></td>
+        <td>Zone of Proximal Development (ZPD), Scaffolding (MKO), Private Speech, Collaborative learning.</td>
+        <td>Any question promoting peer tutoring or guided dialogue is 99% aligned with Vygotsky. Reject options favoring passive memorization.</td>
       </tr>
       <tr>
-        <td>Separating students by IQ / Ability grouping</td>
-        <td>Inclusive Education & Collaborative learning (समावेशी)</td>
-      </tr>
-      <tr>
-        <td>Strict adherence only to textbook</td>
-        <td>Connecting school knowledge to real-life context</td>
-      </tr>
-      <tr>
-        <td>Viewing errors as failures</td>
-        <td>Viewing errors as windows into child's thinking</td>
+        <td><strong>Lawrence Kohlberg (Moral Development)</strong></td>
+        <td>Heinz Dilemma, Good Boy-Nice Girl orientation, Universal Ethical Principles.</td>
+        <td>Focus on the <em>reasoning behind the choice</em>, not the choice itself. Carol Gilligan's critique of gender bias is a frequent test item.</td>
       </tr>
     </tbody>
   </table>
 </div>
 
-<h2>Subject-Wise Strategy to Reach 120+</h2>
+<h2>Eliminating Negative Pedagogy Traps: The Rule of Inclusion</h2>
+<p>CBSE tests whether you think like an empathetic, progressive educator. When selecting answers, apply these absolute filters:</p>
 
-<h3>Language 1 & Language 2 (Hindi & English): 60 Marks</h3>
-<p>Never read unseen passages word-by-word before glancing at the questions. First skim the 5 questions to identify keywords, then read the passage with a focused eye. This saves at least 15 minutes. For pedagogy, master Krashen's language acquisition hypothesis, Chomsky's LAD (Language Acquisition Device), and basic grammar concepts like Parts of Speech and Figures of Speech.</p>
-
-<h3>Mathematics & EVS: 60 Marks</h3>
-<p>For Paper 1 EVS, read NCERT Books <em>Looking Around</em> (आस-पास) from Class 3, 4, and 5. Topics like traditional paintings (Madhubani), animal characteristics (Elephants, Sloth, Tiger), desert oak tree, and map direction questions (relative location of Delhi with respect to Bhopal/Patna) appear consistently year after year.</p>
+<ul>
+  <li><strong>Strictly Reject (Red Flag Keywords):</strong> Rote memorization (रटना), Punishment/rewards (सजा/इनाम), Passive listening, Labeling students based on IQ, Segregated classrooms, Strict adherence to single textbook.</li>
+  <li><strong>Strictly Accept (Green Flag Keywords):</strong> Constructivist learning (रचनावादी दृष्टिकोण), Hands-on activities (करके सीखना), Child-centered classroom (बाल-केंद्रित), Respecting mother tongue (मातृभाषा), Scaffolding (मचान/सहारा देना), Continuous & Comprehensive Evaluation (CCE).</li>
+</ul>
 
 <h2>Mock Test Analysis: How to Gain +15 Marks in 10 Days</h2>
 <p>Taking a mock test without analyzing it is a complete waste of time. After each test on Sarkari Practice:</p>
@@ -422,6 +413,200 @@ export const initialBlogSeeds: BlogPost[] = [
 </ol>
 `,
   },
+  {
+    id: "blog-4",
+    slug: "bihar-upper-primary-teacher-preparation-tips",
+    title: "Bihar Upper Primary Teacher Preparation Tips & Study Plan [2026]: Crack BPSC Class 6-8 & Assistant Teacher Exam",
+    subtitle: "A comprehensive subject-wise strategy, NCERT/SCERT chapter mapping, daily timetable, and qualifying mark analysis for Bihar Middle School (Upper Primary) teaching recruitment.",
+    excerpt: "Crack Bihar Upper Primary Teacher (Classes 6-8) with our complete preparation guide. Discover subject-wise tips (Math-Science, SST, Languages), daily study plan & free CBT mock test series.",
+    category: "Preparation Strategy",
+    tags: [
+      "bihar upper primary teacher preparation tips",
+      "bpsc assistant teacher preparation tips",
+      "bihar middle school teacher",
+      "bpsc tre class 6-8",
+      "bihar tet mock test",
+      "stet qualifying marks for other state",
+      "preparation strategy"
+    ],
+    focusKeyword: "bihar upper primary teacher preparation tips",
+    featuredImage: "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1200&auto=format&fit=crop&q=80",
+    authorName: "Er. Amitesh Ranjan",
+    authorRole: "Senior Faculty & Curriculum Director",
+    authorAvatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
+    readingTime: 9,
+    views: 4890,
+    isFeatured: true,
+    status: "Published",
+    publishedAt: "2026-10-25T10:00:00Z",
+    createdAt: "2026-10-25T10:00:00Z",
+    content: `
+<h2>The Golden Opportunity of Bihar Upper Primary Teacher Recruitment</h2>
+<p>In Bihar Teacher Recruitment (BPSC TRE 4.0), the <strong>Upper Primary Teacher cadre (Classes 6 to 8 / Middle School)</strong> represents the most competitive yet most accessible category for education graduates. Unlike Primary (Classes 1-5) which is restricted to D.El.Ed candidates, and Secondary (Classes 9-10) which mandates Bihar STET, Middle School appointments are open to <strong>both B.Ed and D.El.Ed graduates holding CTET Paper 2 or BTET Paper 2</strong>.</p>
+
+<p>Because eligibility is expansive, over 3.5 lakh candidates compete for these coveted vacancies. To secure an appointment in your preferred district, relying on generic revision guides is insufficient. You need an exact, syllabus-calibrated battle plan.</p>
+
+<div class="blog-callout-box tip">
+  <strong>💡 High-Yield Reality:</strong> In BPSC TRE Middle School, 80 marks come from your specialized subject domain and 40 marks come from General Studies. Candidates who master NCERT textbooks from Classes 6 through 10 routinely score 95+ marks out of 120.
+</div>
+
+<h2>BPSC Upper Primary (Class 6 to 8) Examination Pattern & Blueprint</h2>
+<p>The examination is conducted as a single 150-minute composite Computer-Based Test (CBT) or OMR test comprising 150 objective multiple-choice questions:</p>
+
+<div class="blog-table-wrapper">
+  <table class="blog-styled-table">
+    <thead>
+      <tr>
+        <th>Segment</th>
+        <th>Component</th>
+        <th>Questions / Marks</th>
+        <th>Scoring & Qualifying Criteria</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Part I</strong></td>
+        <td>Language (English 8 Qs + Hindi/Urdu 22 Qs)</td>
+        <td>30 Questions · 30 Marks</td>
+        <td>Qualifying only (Minimum 30% / 9 marks required)</td>
+      </tr>
+      <tr>
+        <td><strong>Part II</strong></td>
+        <td>General Studies (Maths, Science, Bihar GK, History, Geography)</td>
+        <td>40 Questions · 40 Marks</td>
+        <td>Merged into final merit cutoffs</td>
+      </tr>
+      <tr>
+        <td><strong>Part III</strong></td>
+        <td>Specialized Subject Domain (Maths-Science / SST / Language)</td>
+        <td>80 Questions · 80 Marks</td>
+        <td>The primary decisive factor for state ranking</td>
+      </tr>
+      <tr>
+        <td><strong>Total Composite</strong></td>
+        <td>Part I + II + III</td>
+        <td><strong>150 Questions · 150 Marks</strong></td>
+        <td><strong>150 Minutes (2.5 Hours)</strong></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Subject-Wise Preparation Tips for Bihar Upper Primary Teachers</h2>
+
+<h3>1. Mathematics & Science Cadre (80 Marks)</h3>
+<p>If you possess a graduation background in B.Sc (PCM or CBZ), this track is your pathway. The paper features 40 questions in Mathematics and 40 questions in Science:</p>
+<ul>
+  <li><strong>Mathematics Focus:</strong> Master Arithmetic (Percentage, Profit & Loss, Ratio, Simple/Compound Interest, Time & Work), Number System, Mensuration (Area, Perimeter, Volume of 2D/3D solids), and Quadratic Equations. Focus on Class 6 to 8 NCERT and Class 9-10 RD Sharma basics.</li>
+  <li><strong>Science Focus:</strong> Questions are sourced directly from Class 6 to 10 NCERT Science:
+    <ul>
+      <li><em>Biology:</em> Nutrition in plants and animals, Cell structure, Plant reproduction, Human organ systems.</li>
+      <li><em>Physics:</em> Light (Reflection, Refraction, Lenses), Electricity & circuits, Motion & laws of force, Heat & temperature.</li>
+      <li><em>Chemistry:</em> Acids, Bases & Salts, Physical & chemical changes, Metals & Non-metals.</li>
+    </ul>
+  </li>
+</ul>
+
+<h3>2. Social Science (SST) Cadre (80 Marks)</h3>
+<p>For B.A. graduates, BPSC enforces strict subject grouping rules:</p>
+<ul>
+  <li><strong>The Mandatory History/Geography Rule:</strong> Candidates must choose two subjects from History, Geography, Economics, and Political Science. <strong>Either History or Geography is mandatory as Section 1</strong>.</li>
+  <li><strong>High-Yield Topics:</strong>
+    <ul>
+      <li><em>History:</em> Ancient civilizations (Indus Valley, Vedic period, Mauryan Empire in Bihar), 1857 Revolt, 1917 Champaran Satyagraha, Non-Cooperation and Quit India movements.</li>
+      <li><em>Geography:</em> Physical features of India, Drainage systems (Ganga river basin in Bihar), Soils, Climate, Agriculture and Mineral resources.</li>
+      <li><em>Polity:</em> Fundamental Rights (Articles 12-35), Directive Principles, Panchayati Raj 3-tier structure, and Constitutional Amendments.</li>
+    </ul>
+  </li>
+</ul>
+
+<h3>3. Language Cadre (Hindi, English, Sanskrit, Urdu)</h3>
+<p>This is the highest-scoring cadre. Focus 60% on functional grammar (Sandhi, Samas, Alankar, Tense, Narration, Voice, Idioms) and 40% on standard literary comprehension and authors prescribed in Bihar SCERT textbooks.</p>
+
+<h2>BPSC Assistant Teacher Preparation Tips: Tackling the 5-Option Puzzle</h2>
+<p>BPSC is famous for its distinctive 5-option format designed to defeat blind guessing:</p>
+<ul>
+  <li><strong>Option (A), (B), (C):</strong> Distinct factual choices.</li>
+  <li><strong>Option (D):</strong> <em>More than one of the above (उपर्युक्त में से एक से अधिक)</em></li>
+  <li><strong>Option (E):</strong> <em>None of the above (उपर्युक्त में से कोई नहीं)</em></li>
+</ul>
+<p>Over 35% of unsuccessful candidates fail because they mark Option (A) upon recognizing a familiar name without realizing that Option (B) was also a historical participant in that event, making <strong>Option (D)</strong> the correct answer. Practice evaluating all three choices on every single question.</p>
+
+<h2>Bihar Upper Primary & STET Qualifying Marks for Other State Candidates</h2>
+<p>Aspirants from Uttar Pradesh, Jharkhand, MP, and other states frequently query their eligibility and qualifying benchmarks:</p>
+
+<div class="blog-table-wrapper">
+  <table class="blog-styled-table">
+    <thead>
+      <tr>
+        <th>Candidate Profile</th>
+        <th>CTET Paper 2 Requirement (For Class 6-8)</th>
+        <th>STET Requirement (For Class 9-12)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Other State Male (Any Category)</strong></td>
+        <td><strong>60% (90 Marks out of 150)</strong></td>
+        <td><strong>50% (75 Marks out of 150)</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Other State Female (Any Category)</strong></td>
+        <td><strong>60% (90 Marks out of 150)</strong></td>
+        <td><strong>50% (75 Marks out of 150)</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Bihar Domicile General Female</strong></td>
+        <td>55% (82 Marks - State Concession)</td>
+        <td>40% (60 Marks - State Concession)</td>
+      </tr>
+      <tr>
+        <td><strong>Bihar Domicile BC / EBC (Male)</strong></td>
+        <td>55% (82 Marks)</td>
+        <td>45.5% / 42.5% (68.25 / 63.75 Marks)</td>
+      </tr>
+      <tr>
+        <td><strong>Bihar Domicile SC / ST / PwD</strong></td>
+        <td>50% (75 Marks)</td>
+        <td>40% (60 Marks)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="blog-callout-box warning">
+  <strong>⚠️ Warning for Non-Bihar Female Candidates:</strong> Do not assume you are eligible with 82 marks in CTET Paper 2. In Bihar teacher recruitment, non-resident women are treated strictly as Unreserved General and require a full <strong>90 marks</strong> in CTET Paper 2.
+</div>
+
+<h2>60-Day Strategic Daily Study Timetable</h2>
+<p>A disciplined 6-hour daily study routine for Upper Primary aspirants:</p>
+<ul>
+  <li><strong>Slot 1 (2.5 Hours - Morning):</strong> Core Subject Paper (Maths/Science or SST NCERT reading and note-making).</li>
+  <li><strong>Slot 2 (1.5 Hours - Afternoon):</strong> General Studies (Elementary Maths, Reasoning, and General Science drills).</li>
+  <li><strong>Slot 3 (1.0 Hour - Evening):</strong> Bihar Special GK and Indian National Movement history.</li>
+  <li><strong>Slot 4 (1.0 Hour - Night):</strong> Attempting 1 Chapter Mock Test on Sarkari Practice and reviewing error solutions.</li>
+</ul>
+
+<h2>Recommended Booklist for Bihar Upper Primary Teachers</h2>
+<ul>
+  <li><strong>Bihar SCERT Textbooks:</strong> Class 6 to 8 'Atit Se Vartaman' (History), 'Hamari Duniya' (Geography), and 'Samajik Arthik Jeevan' (Polity).</li>
+  <li><strong>NCERT Exemplar Class 6-8:</strong> Essential for Mathematics and Science concept testing.</li>
+  <li><strong>Bihar Special GK:</strong> Dr. Manish Rannjan (KBC Nano) or Crown Bihar General Knowledge.</li>
+  <li><strong>CBT Mock Tests:</strong> Sarkari Practice authentic 5-option online test series with bilingual explanations.</li>
+</ul>
+
+<h2>Frequently Asked Questions (FAQs)</h2>
+
+<h3>1. Is CTET Paper 2 mandatory for Bihar Upper Primary Teacher (Class 6-8)?</h3>
+<p>Yes. Candidates must have passed either CTET Paper 2 (Elementary) or BTET Paper 2 to be eligible for Class 6 to 8 recruitment in BPSC TRE.</p>
+
+<h3>2. Are D.El.Ed candidates eligible for Bihar Middle School (Class 6-8)?</h3>
+<p>Yes! Candidates possessing a Graduation degree along with a 2-year D.El.Ed and CTET Paper 2 are fully eligible for Upper Primary teacher vacancies.</p>
+
+<h3>3. How can I practice Bihar TET and BPSC TRE mock tests for free?</h3>
+<p>You can access syllabus-aligned, authentic CBT mock tests with instant AIR rankings and detailed step-by-step explanations directly on Sarkari Practice. Choose your exam series and start your free test today.</p>
+`
+  }
 ];
 
 // Memory store fallback
@@ -464,43 +649,45 @@ export async function ensureBlogSchema() {
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
     `);
 
-    // Check if seeds already exist
-    const [rows] = await db.query<(RowDataPacket & { count: number })[]>(
-      "SELECT COUNT(*) AS count FROM blog_posts"
-    );
-    if (Number(rows[0]?.count ?? 0) === 0) {
-      for (const b of initialBlogSeeds) {
-        await db.query(
-          `INSERT INTO blog_posts
-            (id, slug, title, subtitle, excerpt, content, category, tags, focus_keyword,
-             featured_image, video_url, author_name, author_role, author_avatar,
-             reading_time, views, is_featured, status, published_at, created_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-           ON DUPLICATE KEY UPDATE title=VALUES(title)`,
-          [
-            b.id,
-            b.slug,
-            b.title,
-            b.subtitle,
-            b.excerpt,
-            b.content,
-            b.category,
-            JSON.stringify(b.tags),
-            b.focusKeyword,
-            b.featuredImage,
-            b.videoUrl || null,
-            b.authorName,
-            b.authorRole,
-            b.authorAvatar,
-            b.readingTime,
-            b.views,
-            b.isFeatured ? 1 : 0,
-            b.status,
-            b.publishedAt,
-            b.createdAt,
-          ]
-        );
-      }
+    // Upsert all blog seeds so content improvements immediately sync to DB
+    for (const b of initialBlogSeeds) {
+      await db.query(
+        `INSERT INTO blog_posts
+          (id, slug, title, subtitle, excerpt, content, category, tags, focus_keyword,
+           featured_image, video_url, author_name, author_role, author_avatar,
+           reading_time, views, is_featured, status, published_at, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+         ON DUPLICATE KEY UPDATE
+           title = VALUES(title),
+           subtitle = VALUES(subtitle),
+           excerpt = VALUES(excerpt),
+           content = VALUES(content),
+           tags = VALUES(tags),
+           focus_keyword = VALUES(focus_keyword),
+           category = VALUES(category)`,
+        [
+          b.id,
+          b.slug,
+          b.title,
+          b.subtitle,
+          b.excerpt,
+          b.content,
+          b.category,
+          JSON.stringify(b.tags),
+          b.focusKeyword,
+          b.featuredImage,
+          b.videoUrl || null,
+          b.authorName,
+          b.authorRole,
+          b.authorAvatar,
+          b.readingTime,
+          b.views,
+          b.isFeatured ? 1 : 0,
+          b.status,
+          b.publishedAt,
+          b.createdAt,
+        ]
+      );
     }
   } catch (err) {
     console.warn("Blog schema creation note (using memory fallback if DB offline):", err);

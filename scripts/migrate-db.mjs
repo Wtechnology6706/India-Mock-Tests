@@ -257,6 +257,46 @@ async function migrate() {
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
   `);
 
+  // 8. Ensure job_updates (Latest Exam Updates)
+  console.log('🔄 Checking job_updates table...');
+  await connection.query(`
+    CREATE TABLE IF NOT EXISTS job_updates (
+      id VARCHAR(64) PRIMARY KEY,
+      slug VARCHAR(191) UNIQUE NOT NULL,
+      title VARCHAR(255) NOT NULL,
+      short_title VARCHAR(255),
+      organization VARCHAR(128) NOT NULL,
+      post_name VARCHAR(128) NOT NULL,
+      category VARCHAR(64) NOT NULL DEFAULT 'Teaching',
+      status VARCHAR(64) NOT NULL DEFAULT 'Apply Online',
+      badge_text VARCHAR(64),
+      start_date VARCHAR(64),
+      last_date VARCHAR(64),
+      last_date_fee VARCHAR(64),
+      exam_date VARCHAR(64),
+      admit_card_date VARCHAR(64),
+      eligibility_summary TEXT,
+      total_vacancies VARCHAR(64),
+      age_limit VARCHAR(128),
+      application_fee TEXT,
+      image_url TEXT,
+      apply_online_url TEXT,
+      notification_pdf_url TEXT,
+      official_website_url TEXT,
+      mock_test_url TEXT,
+      full_details LONGTEXT,
+      is_featured TINYINT(1) NOT NULL DEFAULT 0,
+      published TINYINT(1) NOT NULL DEFAULT 1,
+      views INT NOT NULL DEFAULT 0,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+      INDEX idx_slug (slug),
+      INDEX idx_category (category),
+      INDEX idx_status (status),
+      INDEX idx_published (published)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  `);
+
   // 8. Incremental column alters for exams, tests, users
   console.log('🔄 Checking incremental column additions for exams, tests, and users...');
   const miscAlters = [

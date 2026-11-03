@@ -27,15 +27,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const canonicalUrl = `${siteUrl}/blog/${blog.slug}`;
   const ogImage = blog.featuredImage || `${siteUrl}/brand-logo.png`;
 
+  // Ensure year hook is included for CTR
+  const displayTitle = blog.title.includes("2026") ? blog.title : `${blog.title} [2026]`;
+
   return {
-    title: `${blog.title} | Sarkari Practice`,
+    title: `${displayTitle} | Sarkari Practice`,
     description: blog.excerpt,
     keywords: blog.tags,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: blog.title,
+      title: `${displayTitle} | Sarkari Practice`,
       description: blog.excerpt,
       url: canonicalUrl,
       siteName: "Sarkari Practice",
@@ -54,7 +57,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: "summary_large_image",
-      title: blog.title,
+      title: `${displayTitle} | Sarkari Practice`,
       description: blog.excerpt,
       images: [ogImage],
     },
@@ -80,7 +83,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     .slice(0, 3);
 
   // Structured Data Schema for Google Rich Snippets
-  const jsonLd = {
+  const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: blog.title,
@@ -108,13 +111,29 @@ export default async function BlogPostPage({ params }: PageProps) {
     keywords: blog.tags.join(", "),
   };
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://sarkaripractice.com" },
+      { "@type": "ListItem", position: 2, name: "Articles & Guides", item: "https://sarkaripractice.com/blog" },
+      { "@type": "ListItem", position: 3, name: blog.title, item: `https://sarkaripractice.com/blog/${blog.slug}` },
+    ],
+  };
+
   return (
     <main style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
       <script
         id="article-jsonld-schema"
         type="application/ld+json"
         suppressHydrationWarning
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
+      <script
+        id="breadcrumb-jsonld-schema"
+        type="application/ld+json"
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <MegaMenu />
       <div style={{ flex: 1 }}>

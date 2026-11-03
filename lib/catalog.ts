@@ -12,6 +12,7 @@ export type FeaturedExam = {
 export const featuredExams: FeaturedExam[] = [
   { slug: "bpsc-tre-4", title: "BPSC TRE 4.0", meta: "Teacher Recruitment Exam", tests: "128 tests", badge: "Popular", tone: "saffron", symbol: "✦" },
   { slug: "bihar-stet", title: "Bihar STET", meta: "State Teacher Eligibility Test", tests: "86 tests", badge: "Trending", tone: "blue", symbol: "◒" },
+  { slug: "btet", title: "Bihar TET (BTET)", meta: "Bihar Teacher Eligibility Test", tests: "64 tests", badge: "High Demand", tone: "blue", symbol: "✦" },
   { slug: "ctet", title: "CTET", meta: "Central Teacher Eligibility Test", tests: "214 tests", badge: "New series", tone: "mint", symbol: "⌁" },
 ];
 
@@ -26,7 +27,60 @@ export type ExamDetail = FeaturedExam & {
 };
 
 export const fallbackExamDetails: Record<string, ExamDetail> = {
-  "bpsc-tre-4": { ...featuredExams[0], description: "Build exam-day confidence with realistic teacher recruitment practice, previous-year patterns, and focused subject tests.", questionCount: 150, duration: "2 hr 30 min", correctMarks: "+1", wrongMarks: "-0.25", optionCount: 5, series: [{ slug: "bpsc-tre-4-general-studies", name: "General Studies: Full Mock 01", type: "Full mock", questions: 150, duration: "150 min", access: "Free" }, { slug: "bpsc-tre-4-teaching-aptitude", name: "Teaching Aptitude Essentials", type: "Subject test", questions: 50, duration: "45 min", access: "Premium" }, { slug: "bpsc-tre-4-pyq", name: "Previous Year Questions", type: "PYQ practice", questions: 100, duration: "100 min", access: "Premium" }] },
-  "bihar-stet": { ...featuredExams[1], description: "Prepare for the Bihar State Teacher Eligibility Test with structured practice across pedagogy, language, and subject knowledge.", questionCount: 150, duration: "2 hr 30 min", correctMarks: "+1", wrongMarks: "No negative marking", optionCount: 4, series: [{ slug: "bihar-stet-paper-1", name: "Paper I: Complete Mock 01", type: "Full mock", questions: 150, duration: "150 min", access: "Free" }, { slug: "bihar-stet-pedagogy", name: "Child Development & Pedagogy", type: "Subject test", questions: 30, duration: "30 min", access: "Premium" }] },
-  ctet: { ...featuredExams[2], description: "Sharpen your CTET preparation with clean, focused practice that shows what to revise next.", questionCount: 150, duration: "2 hr 30 min", correctMarks: "+1", wrongMarks: "No negative marking", optionCount: 4, series: [{ slug: "ctet-paper-1", name: "Paper I: Full Mock 01", type: "Full mock", questions: 150, duration: "150 min", access: "Free" }, { slug: "ctet-cdp", name: "CDP Focus Practice", type: "Topic test", questions: 30, duration: "30 min", access: "Premium" }] },
+  "bpsc-tre-4": {
+    ...featuredExams[0],
+    description: "Build exam-day confidence with realistic teacher recruitment practice, previous-year patterns, and focused subject tests for Primary (1-5), Middle School (6-8), Secondary (9-10) and PGT (11-12).",
+    questionCount: 150,
+    duration: "2 hr 30 min",
+    correctMarks: "+1",
+    wrongMarks: "-0.25",
+    optionCount: 5,
+    series: [
+      { slug: "bpsc-tre-4-general-studies", name: "General Studies: Full Mock 01", type: "Full mock", questions: 150, duration: "150 min", access: "Free" },
+      { slug: "bpsc-tre-4-teaching-aptitude", name: "Teaching Aptitude Essentials", type: "Subject test", questions: 50, duration: "45 min", access: "Premium" },
+      { slug: "bpsc-tre-4-pyq", name: "Previous Year Questions", type: "PYQ practice", questions: 100, duration: "100 min", access: "Premium" },
+    ],
+  },
+  "bihar-stet": {
+    ...featuredExams[1],
+    description: "Prepare for the Bihar State Teacher Eligibility Test with structured practice across pedagogy, language, and subject knowledge for Paper 1 (Secondary) and Paper 2 (Senior Secondary).",
+    questionCount: 150,
+    duration: "2 hr 30 min",
+    correctMarks: "+1",
+    wrongMarks: "No negative marking",
+    optionCount: 4,
+    series: [
+      { slug: "bihar-stet-paper-1", name: "Paper I: Complete Mock 01", type: "Full mock", questions: 150, duration: "150 min", access: "Free" },
+      { slug: "bihar-stet-pedagogy", name: "Child Development & Pedagogy", type: "Subject test", questions: 30, duration: "30 min", access: "Premium" },
+      { slug: "bihar-stet-pyq", name: "STET Previous Year Solved Paper", type: "PYQ practice", questions: 150, duration: "150 min", access: "Premium" },
+    ],
+  },
+  btet: {
+    ...featuredExams[2],
+    description: "Attempt authentic Bihar TET (BTET) 2026 mock tests. Free online CBT tests for Paper 1 (Primary Classes 1-5) & Paper 2 (Upper Primary Classes 6-8) with instant AIR rank, bilingual questions & solutions.",
+    questionCount: 150,
+    duration: "2 hr 30 min",
+    correctMarks: "+1",
+    wrongMarks: "No negative marking",
+    optionCount: 4,
+    series: [
+      { slug: "btet-paper-1-mock-1", name: "BTET Paper 1 (Primary 1-5): Full Mock 01", type: "Full mock", questions: 150, duration: "150 min", access: "Free" },
+      { slug: "btet-paper-2-upper-primary", name: "BTET Paper 2 (Upper Primary 6-8): Full Mock 01", type: "Full mock", questions: 150, duration: "150 min", access: "Free" },
+      { slug: "btet-cdp-pedagogy", name: "Child Development & Pedagogy Practice", type: "Subject test", questions: 30, duration: "30 min", access: "Premium" },
+    ],
+  },
+  ctet: {
+    ...featuredExams[3],
+    description: "Sharpen your CTET preparation with clean, focused practice that shows what to revise next for Paper 1 (Primary) and Paper 2 (Elementary).",
+    questionCount: 150,
+    duration: "2 hr 30 min",
+    correctMarks: "+1",
+    wrongMarks: "No negative marking",
+    optionCount: 4,
+    series: [
+      { slug: "ctet-paper-1", name: "Paper I: Full Mock 01", type: "Full mock", questions: 150, duration: "150 min", access: "Free" },
+      { slug: "ctet-paper-2", name: "Paper II (Elementary 6-8): Full Mock 01", type: "Full mock", questions: 150, duration: "150 min", access: "Free" },
+      { slug: "ctet-cdp", name: "CDP Focus Practice", type: "Topic test", questions: 30, duration: "30 min", access: "Premium" },
+    ],
+  },
 };

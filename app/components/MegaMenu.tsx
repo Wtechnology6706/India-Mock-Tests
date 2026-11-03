@@ -579,8 +579,10 @@ export default function MegaMenu({ initialConfig }: MegaMenuProps = {}) {
               <span style={{ fontSize: "10px", fontWeight: 800, background: "linear-gradient(135deg, #10b981, #059669)", color: "#fff", padding: "1px 6px", borderRadius: "999px", letterSpacing: "0.5px" }}>NEW</span>
             </Link>
 
-            <Link href="/pricing" className="nav-item-link">
-              Plans & Pricing
+            {/* Latest Govt Exam & Job Updates */}
+            <Link href="/jobs" className="nav-item-link" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+              <span>Job Updates</span>
+              <span style={{ fontSize: "10px", fontWeight: 800, background: "linear-gradient(135deg, #f59e0b, #d97706)", color: "#fff", padding: "1px 6px", borderRadius: "999px", letterSpacing: "0.5px" }}>LIVE</span>
             </Link>
 
             <Link href="/blog" className="nav-item-link">
@@ -851,8 +853,8 @@ export default function MegaMenu({ initialConfig }: MegaMenuProps = {}) {
               <Link href="/exams" className="mobile-pill-link" onClick={() => setMobileOpen(false)}>
                 📚 All Exams
               </Link>
-              <Link href="/pricing" className="mobile-pill-link" onClick={() => setMobileOpen(false)}>
-                ⭐ Plans & VIP
+              <Link href="/jobs" className="mobile-pill-link" onClick={() => setMobileOpen(false)} style={{ background: "rgba(245, 158, 11, 0.12)", color: "#d97706", fontWeight: 700 }}>
+                📢 Job Updates
               </Link>
               <Link href="/blog" className="mobile-pill-link" onClick={() => setMobileOpen(false)}>
                 📰 Blog
