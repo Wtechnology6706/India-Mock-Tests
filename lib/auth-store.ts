@@ -1,6 +1,7 @@
 import { createHash, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import type { ResultSetHeader, RowDataPacket } from "mysql2";
 import { db } from "./db";
+import { validateDisplayName, validateEmailSecurity } from "./anti-bot";
 
 export type AuthRole = "student" | "editor" | "reviewer" | "admin";
 export type SubscriptionTier = "free" | "sprint" | "ultimate";
@@ -65,6 +66,14 @@ export async function bootstrapAdmin(email: string, password: string, displayNam
 async function createUser(email: string, password: string, displayName: string, role: AuthRole) {
   const normalizedEmail = normalizeEmail(email);
   if (!normalizedEmail || password.length < 8 || !displayName.trim()) return { error: "Enter a name, valid email, and password of at least 8 characters." } as const;
+
+  if (role === "student") {
+    const emailCheck = validateEmailSecurity(normalizedEmail);
+    if (!emailCheck.isValid) return { error: emailCheck.error || "Invalid email address." } as const;
+    const nameCheck = validateDisplayName(displayName);
+    if (!nameCheck.isValid) return { error: nameCheck.error || "Invalid name." } as const;
+  }
+
   const salt = randomBytes(16).toString("hex");
   const defaultTier: SubscriptionTier = role === "admin" ? "ultimate" : "free";
 
@@ -457,6 +466,18 @@ export async function deleteUserByAdmin(userId: string): Promise<{ success: bool
     return { success: true };
   } catch (error) {
     return { success: false, error: error instanceof Error ? error.message : "Failed to delete user." };
+  }
+}
+
+export async function deleteUsersBulkByAdmin(userIds: string[]): Promise<{ success: boolean; count: number; error?: string }> {
+  if (!userIds || userIds.length === 0) return { success: true, count: 0 };
+  try {
+    const placeholders = userIds.map(() => "?").join(",");
+    await db.query(`DELETE FROM user_sessions WHERE user_id IN (${placeholders})`, userIds);
+    const [result] = await db.query<ResultSetHeader>(`DELETE FROM users WHERE id IN (${placeholders})`, userIds);
+    return { success: true, count: result.affectedRows ?? userIds.length };
+  } catch (error) {
+    return { success: false, count: 0, error: error instanceof Error ? error.message : "Failed to bulk delete users." };
   }
 }
 

@@ -5,8 +5,10 @@ import {
   createUserByAdmin,
   updateUserByAdmin,
   deleteUserByAdmin,
+  deleteUsersBulkByAdmin,
   type AuthRole,
 } from "../../../../lib/auth-store";
+import { isBotAccount } from "../../../../lib/anti-bot";
 import { recordAuditEvent } from "../../../../lib/audit";
 
 export async function GET(request: NextRequest) {
@@ -102,7 +104,76 @@ export async function DELETE(request: NextRequest) {
 
   try {
     const { searchParams } = new URL(request.url);
+    const action = searchParams.get("action");
     const id = searchParams.get("id");
+
+    // Case 1: Purge bot accounts
+    if (action === "purge-bots") {
+      let idsToDelete: string[] = [];
+      try {
+        const body = await request.json();
+        if (Array.isArray(body?.ids)) {
+          idsToDelete = body.ids.filter((i: unknown) => typeof i === "string" && i !== auth.user.id);
+        }
+      } catch {
+        // No body provided, scan database for bot accounts
+      }
+
+      if (idsToDelete.length === 0) {
+        const allUsers = await listUsersForAdmin();
+        idsToDelete = allUsers
+          .filter((u) => u.role !== "admin" && u.id !== auth.user.id && isBotAccount({ email: u.email, displayName: u.displayName }))
+          .map((u) => u.id);
+      }
+
+      if (idsToDelete.length === 0) {
+        return NextResponse.json({ success: true, count: 0, message: "No bot accounts found to purge." });
+      }
+
+      const result = await deleteUsersBulkByAdmin(idsToDelete);
+      if (!result.success) {
+        return NextResponse.json({ error: result.error || "Failed to purge bot accounts." }, { status: 500 });
+      }
+
+      await recordAuditEvent({
+        actorId: auth.user.id || auth.user.email,
+        action: "PURGE_BOT_USERS",
+        entityType: "user",
+        entityId: idsToDelete.join(","),
+        details: { count: result.count, userIds: idsToDelete },
+      });
+
+      return NextResponse.json({ success: true, count: result.count, deletedIds: idsToDelete });
+    }
+
+    // Case 2: Bulk delete by array of IDs
+    if (action === "bulk") {
+      const body = await request.json();
+      const ids: string[] = Array.isArray(body?.ids)
+        ? body.ids.filter((i: unknown) => typeof i === "string" && i !== auth.user.id)
+        : [];
+
+      if (ids.length === 0) {
+        return NextResponse.json({ error: "No user IDs provided for bulk deletion." }, { status: 400 });
+      }
+
+      const result = await deleteUsersBulkByAdmin(ids);
+      if (!result.success) {
+        return NextResponse.json({ error: result.error || "Failed to bulk delete users." }, { status: 500 });
+      }
+
+      await recordAuditEvent({
+        actorId: auth.user.id || auth.user.email,
+        action: "BULK_DELETE_USERS",
+        entityType: "user",
+        entityId: ids.join(","),
+        details: { count: result.count, userIds: ids },
+      });
+
+      return NextResponse.json({ success: true, count: result.count, deletedIds: ids });
+    }
+
+    // Case 3: Single user deletion
     if (!id) return NextResponse.json({ error: "User ID is required" }, { status: 400 });
 
     // Prevent deleting oneself

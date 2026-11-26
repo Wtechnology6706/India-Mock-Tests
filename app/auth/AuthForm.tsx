@@ -8,6 +8,8 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
   const [displayName, setDisplayName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [honeypot, setHoneypot] = useState("");
+  const [clientLoadedAt] = useState<number>(() => Date.now());
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -22,18 +24,31 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
     setLoading(true);
     setError("");
     try {
+      const reqBody = isRegister
+        ? { displayName, email, password, hp_website: honeypot, clientTimestamp: clientLoadedAt }
+        : { displayName, email, password };
+
       const response = await fetch(`/api/auth/${mode}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ displayName, email, password }),
+        body: JSON.stringify(reqBody),
       });
-      const payload = await response.json();
+      const data = await response.json();
       if (!response.ok) {
-        setError(payload.error ?? "Something went wrong.");
+        setError(data.error ?? "Something went wrong.");
         setLoading(false);
         return;
       }
-      window.location.href = payload.user?.role === "admin" ? "/admin" : "/dashboard";
+
+      let destination = data.user?.role === "admin" ? "/admin" : "/dashboard";
+      if (typeof window !== "undefined") {
+        const urlParams = new URLSearchParams(window.location.search);
+        const redirectParam = urlParams.get("redirect");
+        if (redirectParam && redirectParam.startsWith("/") && !redirectParam.startsWith("//")) {
+          destination = redirectParam;
+        }
+      }
+      window.location.href = destination;
     } catch {
       setError("Network error while connecting to authentication service.");
       setLoading(false);
@@ -75,28 +90,33 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
           </p>
         </div>
 
-        {/* {!isRegister && (
-          <div style={{ marginBottom: "1rem", display: "flex", gap: "0.5rem", alignItems: "center" }}>
-            <button
-              type="button"
-              onClick={fillAdminDemo}
-              style={{
-                fontSize: "0.78rem",
-                padding: "0.35rem 0.75rem",
-                borderRadius: "6px",
-                border: "1px solid #cbd5e1",
-                background: "#f8fafc",
-                color: "#334155",
-                cursor: "pointer",
-                fontWeight: 600,
-              }}
-            >
-              🔑 Fill Admin Credentials
-            </button>
-          </div>
-        )} */}
-
         <form onSubmit={submit}>
+          {isRegister && (
+            <div
+              style={{
+                position: "absolute",
+                left: "-9999px",
+                opacity: 0,
+                height: 0,
+                width: 0,
+                overflow: "hidden",
+                pointerEvents: "none",
+              }}
+              aria-hidden="true"
+              tabIndex={-1}
+            >
+              <label htmlFor="reg_hp_website">Leave this field blank</label>
+              <input
+                id="reg_hp_website"
+                type="text"
+                name="hp_website"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+              />
+            </div>
+          )}
           {isRegister && (
             <label>
               Display name

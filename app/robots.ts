@@ -11,7 +11,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin", "/api/", "/dashboard/"],
       },
       {
-        userAgent: ["Googlebot", "Bingbot", "Applebot", "GPTBot", "Google-Extended"],
+        userAgent: ["Googlebot", "Bingbot", "Applebot", "GPTBot", "Google-Extended", "BraveBot"],
         allow: "/",
         disallow: ["/admin", "/api/"],
       },

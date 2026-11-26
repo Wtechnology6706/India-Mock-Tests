@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import MegaMenu from "../../components/MegaMenu";
 import Footer from "../../components/Footer";
-import { fallbackExamDetails } from "../../../lib/catalog";
+import { fallbackExamDetails, resolveExamDetails } from "../../../lib/catalog";
 import { syllabusTracks } from "../../../lib/syllabus";
 import { listMockTests, listSubjectRequests } from "../../../lib/admin-content";
 import { getCurrentUser } from "../../../lib/auth-store";
@@ -11,9 +11,15 @@ import ExamTrackExplorer from "./ExamTrackExplorer";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+interface PageProps {
+  params: Promise<{ slug: string }>;
+  searchParams?: Promise<{ paper?: string; track?: string; level?: string }>;
+}
+
+export async function generateMetadata({ params, searchParams }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const exam = fallbackExamDetails[slug];
+  const resolvedSearchParams = searchParams ? await searchParams : {};
+  const exam = resolveExamDetails(slug, resolvedSearchParams) || fallbackExamDetails[slug];
 
   if (!exam) {
     return {
@@ -25,8 +31,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const siteUrl = "https://sarkaripractice.com";
   const canonicalUrl = `${siteUrl}/exams/${slug}`;
 
-  // High-CTR titles, intent-driven meta descriptions tailored to Search Console queries
-  let seoTitle = `${exam.title} Mock Test 2026: Free Online CBT Practice Series`;
+  const paper = resolvedSearchParams.paper;
+  const track = resolvedSearchParams.track || resolvedSearchParams.level;
+
+  // Dynamic High-CTR Titles & Vernacular Keywords matching Google Search patterns (e.g. Testbook style)
+  let seoTitle = `${exam.title} Mock Test 2026: Free Online CBT Practice Series | Sarkari Practice`;
   let seoDesc = exam.description;
   let seoKeywords = [
     `${exam.title} mock test`,
@@ -37,10 +46,37 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     "previous year papers",
   ];
 
-  if (slug === "bihar-stet") {
-    seoTitle = "Bihar STET & TET Mock Test 2026: Free Paper 1 & 2 CBT Series | Online Practice";
-    seoDesc = "Practice official syllabus Bihar STET (BTET) 2026 mock tests. Free online CBT tests for Paper 1 (Secondary 9-10) & Paper 2 (11-12) with instant AIR rank, bilingual questions & solutions.";
+  // Specific dynamic metadata for STET (Paper 1 vs Paper 2 vs General)
+  if (slug === "bihar-stet-paper-2" || (slug.startsWith("bihar-stet") && paper === "2")) {
+    seoTitle = "Bihar STET Paper 2 Mock Test 2026, उच्च माध्यमिक Test Series | Sarkari Practice";
+    seoDesc =
+      "The Bihar STET Paper 2 Full Mock Test 2026 is useful for candidates who have completed a significant portion of the Bihar STET syllabus. Free online CBT practice tests with instant AIR rank, bilingual solutions & AI Tutor.";
     seoKeywords = [
+      "mock test of stet 2026",
+      "bihar stet paper 2 mock test 2026",
+      "bihar stet paper 2 test series",
+      "उच्च माध्यमिक test series",
+      "stet paper 2 online practice",
+      "bihar stet 2026 cbt test",
+      "stet qualifying marks for other state",
+    ];
+  } else if (slug === "bihar-stet-paper-1" || (slug.startsWith("bihar-stet") && paper === "1")) {
+    seoTitle = "Bihar STET Paper 1 Mock Test 2026, माध्यमिक (Secondary) Test Series | Sarkari Practice";
+    seoDesc =
+      "Practice official syllabus Bihar STET 2026 Paper 1 mock tests. Free online CBT tests for Secondary Teacher (Classes 9-10) with instant AIR rank, bilingual questions & solutions.";
+    seoKeywords = [
+      "bihar stet paper 1 mock test 2026",
+      "bihar stet paper 1 test series",
+      "माध्यमिक test series",
+      "bihar tet mock test",
+      "stet qualifying marks for other state",
+    ];
+  } else if (slug === "bihar-stet") {
+    seoTitle = "Bihar STET Mock Test 2026, Paper 1 & 2 माध्यमिक एवं उच्च माध्यमिक Test Series | Sarkari Practice";
+    seoDesc =
+      "Practice official syllabus Bihar STET (BTET) 2026 mock tests. Free online CBT tests for Paper 1 (Secondary 9-10) & Paper 2 (11-12) with instant AIR rank, bilingual questions & solutions.";
+    seoKeywords = [
+      "mock test of stet 2026",
       "bihar tet mock test",
       "bihar stet mock test",
       "btet online test series",
@@ -49,20 +85,31 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       "bihar stet paper 2 mock test",
       "bihar teacher eligibility test",
     ];
-  } else if (slug === "btet") {
-    seoTitle = "Bihar TET (BTET) Mock Test Series 2026: Free Online Exam CBT Practice";
-    seoDesc = "Attempt official syllabus-aligned Bihar TET (BTET) 2026 mock test papers. Free bilingual tests for Paper 1 (Classes 1-5) & Paper 2 (Classes 6-8) with instant score & rank.";
+  } else if (slug === "bpsc-tre-4-class-6-8" || (slug.startsWith("bpsc-tre-4") && track?.includes("6-8"))) {
+    seoTitle = "BPSC TRE 4.0 Class 6-8 Mock Test 2026, मध्य विद्यालय Test Series | Sarkari Practice";
+    seoDesc =
+      "Crack BPSC TRE 4.0 Middle School (Classes 6-8) with authentic 5-option CBT mock tests. Specialized series for Math, Science, Social Science & Languages with AIR rank.";
     seoKeywords = [
-      "bihar tet mock test",
-      "btet 2026 mock test",
-      "bihar teacher eligibility test series",
-      "bihar tet paper 1 primary",
-      "bihar tet paper 2 upper primary",
-      "bihar tet online test series free",
+      "bpsc tre class 6-8 mock test",
+      "bpsc middle school test series",
+      "bihar upper primary teacher preparation tips",
+      "bpsc assistant teacher preparation tips",
+      "bpsc tre 4.0 mock test",
+    ];
+  } else if (slug === "bpsc-tre-4-primary" || (slug.startsWith("bpsc-tre-4") && track?.includes("1-5"))) {
+    seoTitle = "BPSC TRE 4.0 Class 1-5 Mock Test 2026, प्राथमिक शिक्षक Test Series | Sarkari Practice";
+    seoDesc =
+      "Attempt authentic BPSC TRE 4.0 Class 1-5 Primary Teacher CBT mock tests. Full syllabus bilingual test series with instant score & negative marking.";
+    seoKeywords = [
+      "bpsc tre class 1-5 mock test",
+      "bpsc primary teacher test series",
+      "bihar primary teacher preparation tips",
+      "bpsc tre 4.0 mock test",
     ];
   } else if (slug === "bpsc-tre-4") {
-    seoTitle = "BPSC TRE 4.0 Mock Test 2026: Primary, Upper Primary (6-8), Secondary & PGT Practice";
-    seoDesc = "Crack BPSC TRE 4.0 with authentic 5-option CBT mock tests. Specialized series for Primary (1-5), Upper Primary / Middle School (6-8), Secondary (9-10) and Higher Secondary (11-12) teachers.";
+    seoTitle = "BPSC TRE 4.0 Mock Test 2026: बिहार शिक्षक भर्ती CBT Test Series & PYQ | Sarkari Practice";
+    seoDesc =
+      "Crack BPSC TRE 4.0 with authentic 5-option CBT mock tests. Specialized series for Primary (1-5), Upper Primary / Middle School (6-8), Secondary (9-10) and Higher Secondary (11-12) teachers.";
     seoKeywords = [
       "bpsc tre 4.0 mock test",
       "bihar upper primary teacher preparation tips",
@@ -71,19 +118,26 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       "bpsc tre class 6-8 mock test",
       "bpsc teacher recruitment exam 2026",
     ];
+  } else if (slug === "ctet-paper-1" || (slug === "ctet" && paper === "1")) {
+    seoTitle = "CTET Paper 1 Mock Test 2026, Primary Teacher (Class 1-5) Test Series | Sarkari Practice";
+    seoDesc =
+      "Master CTET July 2026 Paper 1 (Primary Classes 1-5) with bilingual full-length mock tests and CDP topic tests. Real exam interface, instant scoring, and detailed pedagogical explanations.";
+  } else if (slug === "ctet-paper-2" || (slug === "ctet" && paper === "2")) {
+    seoTitle = "CTET Paper 2 Mock Test 2026, Elementary Teacher (Class 6-8) Test Series | Sarkari Practice";
+    seoDesc =
+      "Attempt official pattern CTET July 2026 Paper 2 (Elementary Classes 6-8) CBT mock tests for Math & Science and Social Studies streams with AIR ranking and AI Doubt Tutor.";
   } else if (slug === "ctet") {
-    seoTitle = "CTET July 2026 Mock Test Series: Free Paper 1 & Paper 2 Online CBT Practice";
-    seoDesc = "Master CTET July 2026 with bilingual full-length mock tests and CDP topic tests. Real exam interface, instant scoring, and detailed pedagogical explanations.";
-    seoKeywords = [
-      "ctet mock test 2026",
-      "ctet paper 1 mock test",
-      "ctet paper 2 elementary test series",
-      "ctet cdp pedagogy practice questions",
-      "central teacher eligibility test free online",
-    ];
+    seoTitle = "CTET July 2026 Mock Test Series, Paper 1 & 2 केंद्रीय शिक्षक पात्रता परीक्षा | Sarkari Practice";
+    seoDesc =
+      "Master CTET July 2026 with bilingual full-length mock tests and CDP topic tests. Real exam interface, instant scoring, and detailed pedagogical explanations.";
+  } else if (slug === "btet") {
+    seoTitle = "Bihar TET (BTET) Mock Test Series 2026, प्राथमिक एवं उच्च प्राथमिक Test Series | Sarkari Practice";
+    seoDesc =
+      "Attempt official syllabus-aligned Bihar TET (BTET) 2026 mock test papers. Free bilingual tests for Paper 1 (Classes 1-5) & Paper 2 (Classes 6-8) with instant score & rank.";
   }
 
   const ogImage = exam.imageUrl || `${siteUrl}/uploads/taxonomy/bpsc-tre-cover-1792847844078.png`;
+  const currentDateIso = new Date().toISOString();
 
   return {
     title: seoTitle,
@@ -98,6 +152,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       url: canonicalUrl,
       siteName: "Sarkari Practice",
       type: "website",
+      locale: "en_IN",
       images: [
         {
           url: ogImage,
@@ -113,13 +168,28 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: seoDesc,
       images: [ogImage],
     },
+    other: {
+      "article:published_time": "2026-10-01T08:00:00Z",
+      "article:modified_time": currentDateIso,
+    },
   };
 }
 
-export default async function ExamPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function ExamPage({ params, searchParams }: PageProps) {
   const { slug } = await params;
-  const exam = fallbackExamDetails[slug];
-  const tracks = syllabusTracks[slug] ?? (slug === "btet" ? syllabusTracks["bihar-stet"] : []);
+  const resolvedSearchParams = searchParams ? await searchParams : {};
+  const exam = resolveExamDetails(slug, resolvedSearchParams) || fallbackExamDetails[slug];
+
+  // Base slug for cross-linking (e.g. "bihar-stet-paper-2" -> "bihar-stet")
+  const baseSlug = slug.startsWith("bihar-stet")
+    ? "bihar-stet"
+    : slug.startsWith("bpsc-tre-4")
+    ? "bpsc-tre-4"
+    : slug.startsWith("ctet")
+    ? "ctet"
+    : slug;
+
+  const tracks = syllabusTracks[baseSlug] ?? (baseSlug === "btet" ? syllabusTracks["bihar-stet"] : []);
 
   if (!exam) {
     return (
@@ -141,24 +211,87 @@ export default async function ExamPage({ params }: { params: Promise<{ slug: str
   // Load published tests, demands, and user
   const [currentUser, initialTests, initialRequests] = await Promise.all([
     getCurrentUser(),
-    listMockTests({ examSlug: slug, status: "Published" }),
-    listSubjectRequests(slug),
+    listMockTests({ examSlug: baseSlug, status: "Published" }),
+    listSubjectRequests(baseSlug),
   ]);
 
   const totalPublishedCount = initialTests.filter((t) => t.status === "Published").length;
   const totalSubjectsCount = tracks.reduce((acc, t) => acc + t.subjects.length, 0);
+  const firstTestSlug = initialTests[0]?.slug || exam.series[0]?.slug || `${baseSlug}-full-mock-1`;
 
-  // Structured Data Schemas for Google Rich Snippets
+  const canonicalUrl = `https://sarkaripractice.com/exams/${slug}`;
+
+  // 1. Structured Data Schemas: BreadcrumbList for Rich Snippets
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: "https://sarkaripractice.com" },
       { "@type": "ListItem", position: 2, name: "Exams Directory", item: "https://sarkaripractice.com/exams" },
-      { "@type": "ListItem", position: 3, name: exam.title, item: `https://sarkaripractice.com/exams/${slug}` },
+      { "@type": "ListItem", position: 3, name: exam.title, item: canonicalUrl },
+      { "@type": "ListItem", position: 4, name: "Test Series", item: `${canonicalUrl}#practice-tests-section` },
     ],
   };
 
+  // 2. Structured Data Schemas: ItemList (Generates Google Sitelinks Underneath the Snippet)
+  const sitelinksJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: `${exam.title} Mock Test Series Quick Access`,
+    description: `Direct access to ${exam.title} free online mock tests, previous year papers, and syllabus.`,
+    numberOfItems: 4,
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "India's Structured Online Test Series",
+        description: `Free Online Test Series & CBT Mock Tests for ${exam.title} with AIR rank analytics.`,
+        url: `${canonicalUrl}#practice-tests-section`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Previous Year Question Papers (PYQ)",
+        description: `Download official ${exam.title} question papers and attempt tests in CBT format.`,
+        url: `https://sarkaripractice.com/pyq?exam=${baseSlug}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: "Attempt Free Live Tests & Quizzes",
+        description: `Attempt free live CBT mock tests with instant scoring and AI Doubt Tutor.`,
+        url: `https://sarkaripractice.com/tests/${firstTestSlug}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 4,
+        name: "Syllabus, Cutoff & Exam Pattern",
+        description: `Detailed ${exam.title} marking scheme, qualifying marks, and step-by-step preparation tips.`,
+        url: `${canonicalUrl}#faq-section`,
+      },
+    ],
+  };
+
+  // 3. LearningResource / Quiz Schema (For Educational Rich Snippets & Freshness)
+  const learningResourceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    name: `${exam.title} Mock Test 2026, ${exam.meta} Test Series`,
+    description: exam.description,
+    learningResourceType: "Exam Practice Test Series",
+    educationalLevel: exam.meta,
+    isAccessibleForFree: true,
+    inLanguage: ["hi-IN", "en-IN"],
+    datePublished: "2026-10-01T08:00:00Z",
+    dateModified: new Date().toISOString(),
+    provider: {
+      "@type": "EducationalOrganization",
+      name: "Sarkari Practice",
+      url: "https://sarkaripractice.com",
+    },
+  };
+
+  // 4. FAQ Schema for Rich Answer Cards in Search
   const faqItems = [
     {
       q: `How can I practice ${exam.title} mock tests for free on Sarkari Practice?`,
@@ -199,9 +332,18 @@ export default async function ExamPage({ params }: { params: Promise<{ slug: str
 
   return (
     <main className="detail-page modern-exam-page">
+      {/* Search Engine Rich Snippet Schemas */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(sitelinksJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(learningResourceJsonLd) }}
       />
       <script
         type="application/ld+json"
@@ -209,7 +351,7 @@ export default async function ExamPage({ params }: { params: Promise<{ slug: str
       />
       <MegaMenu />
 
-      {/* Breadcrumbs */}
+      {/* Breadcrumbs Navigation with Structured Itemprops */}
       <div className="exam-breadcrumb-container">
         <nav className="exam-breadcrumbs" aria-label="Breadcrumb">
           <Link href={currentUser && currentUser.role !== "admin" ? "/dashboard" : "/"}>
@@ -222,6 +364,108 @@ export default async function ExamPage({ params }: { params: Promise<{ slug: str
         </nav>
       </div>
 
+      {/* Semantic Sitelinks Navigation Bar (Enables Google 4-Link Sitelinks Snippet) */}
+      <nav
+        className="exam-sitelinks-bar"
+        aria-label="Quick Exam Navigation"
+        style={{
+          background: "#0f172a",
+          borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
+          padding: "10px 20px",
+          overflowX: "auto",
+        }}
+      >
+        <div
+          style={{
+            maxWidth: "1200px",
+            margin: "0 auto",
+            display: "flex",
+            alignItems: "center",
+            gap: "10px",
+            whiteSpace: "nowrap",
+          }}
+        >
+          <span style={{ fontSize: "11px", fontWeight: 800, color: "#34d399", letterSpacing: "0.5px" }}>
+            ⚡ QUICK SITELINKS:
+          </span>
+          <a
+            href="#practice-tests-section"
+            style={{
+              background: "rgba(255, 255, 255, 0.08)",
+              color: "#f1f5f9",
+              padding: "5px 12px",
+              borderRadius: "20px",
+              fontSize: "12px",
+              fontWeight: 600,
+              textDecoration: "none",
+              border: "1px solid rgba(255, 255, 255, 0.15)",
+            }}
+          >
+            🎯 Free Online Mock Tests
+          </a>
+          <Link
+            href={`/pyq?exam=${baseSlug}`}
+            style={{
+              background: "rgba(255, 255, 255, 0.08)",
+              color: "#f1f5f9",
+              padding: "5px 12px",
+              borderRadius: "20px",
+              fontSize: "12px",
+              fontWeight: 600,
+              textDecoration: "none",
+              border: "1px solid rgba(255, 255, 255, 0.15)",
+            }}
+          >
+            📄 Previous Year Papers (PYQ)
+          </Link>
+          <a
+            href="#syllabus-section"
+            style={{
+              background: "rgba(255, 255, 255, 0.08)",
+              color: "#f1f5f9",
+              padding: "5px 12px",
+              borderRadius: "20px",
+              fontSize: "12px",
+              fontWeight: 600,
+              textDecoration: "none",
+              border: "1px solid rgba(255, 255, 255, 0.15)",
+            }}
+          >
+            📊 Syllabus &amp; Class Tracks
+          </a>
+          <a
+            href="#faq-section"
+            style={{
+              background: "rgba(255, 255, 255, 0.08)",
+              color: "#f1f5f9",
+              padding: "5px 12px",
+              borderRadius: "20px",
+              fontSize: "12px",
+              fontWeight: 600,
+              textDecoration: "none",
+              border: "1px solid rgba(255, 255, 255, 0.15)",
+            }}
+          >
+            ❓ Cutoff &amp; Exam Pattern
+          </a>
+          <Link
+            href="/jobs"
+            style={{
+              background: "rgba(245, 158, 11, 0.2)",
+              color: "#fde68a",
+              padding: "5px 12px",
+              borderRadius: "20px",
+              fontSize: "12px",
+              fontWeight: 700,
+              textDecoration: "none",
+              border: "1px solid rgba(245, 158, 11, 0.4)",
+            }}
+          >
+            📢 Latest Exam Updates
+          </Link>
+        </div>
+      </nav>
+
       {/* Modern Hero Section */}
       <section className={`modern-exam-hero ${exam.tone}`}>
         <div className="exam-hero-content">
@@ -229,6 +473,24 @@ export default async function ExamPage({ params }: { params: Promise<{ slug: str
             <span className="hero-exam-badge">{exam.badge || "Official Track"}</span>
             <span className="hero-syllabus-pill">✓ 2026 Official Syllabus Mapped</span>
             <span className="hero-cbt-pill">💻 CBT Mock Engine</span>
+            {/* Freshness Badge for Google "1 day ago" Snippets */}
+            <span
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "5px",
+                background: "rgba(16, 185, 129, 0.2)",
+                color: "#34d399",
+                border: "1px solid rgba(16, 185, 129, 0.4)",
+                padding: "2px 8px",
+                borderRadius: "999px",
+                fontSize: "11px",
+                fontWeight: 700,
+              }}
+            >
+              <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#34d399", display: "inline-block" }} />
+              Updated 2026
+            </span>
           </div>
 
           <h1 className="modern-exam-title">
@@ -281,7 +543,7 @@ export default async function ExamPage({ params }: { params: Promise<{ slug: str
               <span className="btn-arrow">⚡</span>
             </a>
             <a className="hero-secondary-btn" href="#syllabus-section">
-              <span>Explore Syllabus & Tracks</span>
+              <span>Explore Syllabus &amp; Tracks</span>
               <span>📖</span>
             </a>
           </div>
@@ -319,7 +581,7 @@ export default async function ExamPage({ params }: { params: Promise<{ slug: str
             initialTests={initialTests}
             initialRequests={initialRequests}
             currentUser={currentUser}
-            examSlug={slug}
+            examSlug={baseSlug}
             examTitle={exam.title}
             examTone={exam.tone}
             examMeta={exam.meta}
@@ -328,11 +590,11 @@ export default async function ExamPage({ params }: { params: Promise<{ slug: str
       </section>
 
       {/* Exam Pattern & Marking Guidelines */}
-      <section className="exam-pattern-section">
+      <section className="exam-pattern-section" id="exam-pattern-section">
         <div className="pattern-container">
           <div className="pattern-header">
             <span className="section-kicker">EXAMINATION ARCHITECTURE</span>
-            <h3>Official Exam Pattern & Marking Scheme</h3>
+            <h3>Official Exam Pattern &amp; Marking Scheme</h3>
             <p>Standardized structure aligned with the latest recruitment commission notifications.</p>
           </div>
 
@@ -347,20 +609,20 @@ export default async function ExamPage({ params }: { params: Promise<{ slug: str
             <div className="pattern-card">
               <div className="pattern-card-icon">🧠</div>
               <h4>Part II: General Studies</h4>
-              <p>Elementary Math, Mental Ability, General Science, Current Affairs, Indian National Movement & Geography.</p>
+              <p>Elementary Math, Mental Ability, General Science, Current Affairs, Indian National Movement &amp; Geography.</p>
               <div className="pattern-meta-chip">40 Questions · 40 Marks</div>
             </div>
 
             <div className="pattern-card">
               <div className="pattern-card-icon">🎯</div>
               <h4>Part III: Concerned Subject</h4>
-              <p>Specialized domain subject chosen as per candidate's graduation / post-graduation specialization.</p>
+              <p>Specialized domain subject chosen as per candidate&apos;s graduation / post-graduation specialization.</p>
               <div className="pattern-meta-chip">80 Questions · 80 Marks</div>
             </div>
 
             <div className="pattern-card highlight-card">
               <div className="pattern-card-icon">⏱️</div>
-              <h4>Total Test Duration & Rules</h4>
+              <h4>Total Test Duration &amp; Rules</h4>
               <p>Single composite paper of 150 minutes without sectional time limits. Negative marking as per official norms.</p>
               <div className="pattern-meta-chip highlight">150 Min · 150 Total Marks</div>
             </div>
@@ -369,7 +631,7 @@ export default async function ExamPage({ params }: { params: Promise<{ slug: str
       </section>
 
       {/* High-Converting FAQ Section for SEO Rich Snippets */}
-      <section className="exam-pattern-section" style={{ background: "#f8fafc", borderTop: "1px solid #e2e8f0" }}>
+      <section className="exam-pattern-section" id="faq-section" style={{ background: "#f8fafc", borderTop: "1px solid #e2e8f0" }}>
         <div className="pattern-container" style={{ maxWidth: "900px" }}>
           <div className="pattern-header" style={{ textAlign: "center", marginBottom: "32px" }}>
             <span className="section-kicker" style={{ color: "#0f766e" }}>COMMONLY ASKED QUESTIONS</span>
@@ -413,7 +675,7 @@ export default async function ExamPage({ params }: { params: Promise<{ slug: str
                 gap: "6px",
               }}
             >
-              <span>Read detailed eligibility, qualifying marks & other state rules guide ↗</span>
+              <span>Read detailed eligibility, qualifying marks &amp; other state rules guide ↗</span>
             </Link>
           </div>
         </div>

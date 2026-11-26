@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAttemptResult } from "../../../lib/attempt-store";
+import { getCurrentUser } from "../../../lib/auth-store";
 import ResultsReviewClient from "./ResultsReviewClient";
 
 export default async function ResultPage({
@@ -9,7 +10,11 @@ export default async function ResultPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const stored = await getAttemptResult(id);
+  const [stored, currentUser] = await Promise.all([
+    getAttemptResult(id),
+    getCurrentUser(),
+  ]);
+
   if (!stored) notFound();
 
   const { attempt, result } = stored;
@@ -90,6 +95,15 @@ export default async function ResultPage({
           unansweredCount={result.unanswered}
           questions={attempt.questions}
           answers={attempt.answers}
+          initialUser={
+            currentUser
+              ? {
+                  id: currentUser.id,
+                  email: currentUser.email,
+                  displayName: currentUser.displayName,
+                }
+              : null
+          }
         />
       </section>
     </main>

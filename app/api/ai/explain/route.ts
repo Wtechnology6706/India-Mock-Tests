@@ -1,8 +1,26 @@
 import { NextRequest, NextResponse } from "next/server";
+import { cookies } from "next/headers";
 import { explainQuestionWithAI } from "@/lib/ai-service";
+import { getUserForToken } from "@/lib/auth-store";
 
 export async function POST(req: NextRequest) {
   try {
+    // Enforce login requirement for AI Bilingual Question Explanation
+    const cookieStore = await cookies();
+    const sessionToken = cookieStore.get("northstar_session")?.value;
+    const user = sessionToken ? await getUserForToken(sessionToken) : null;
+
+    if (!user) {
+      return NextResponse.json(
+        {
+          success: false,
+          requireLogin: true,
+          error: "Please log in to access the AI Bilingual Doubt Tutor.",
+        },
+        { status: 401 }
+      );
+    }
+
     const body = await req.json();
     const { question, options, userSelected, correctAnswer, explanation, exam, subject, userPrompt } = body;
 
